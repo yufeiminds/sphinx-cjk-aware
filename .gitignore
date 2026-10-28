@@ -1,0 +1,27 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+.uv/
+
+# Build artefacts
+dist/
+build/
+*.egg-info/
+
+# Test and lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Documentation build
+docs/_build/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
