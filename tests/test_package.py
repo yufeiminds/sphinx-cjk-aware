@@ -6,6 +6,7 @@ import doctest
 from importlib.metadata import version
 
 import sphinx_cjk_aware
+from sphinx_cjk_aware import _charclass
 
 
 def test_version_matches_metadata() -> None:
@@ -19,6 +20,6 @@ def test_public_api() -> None:
 
 
 def test_docstring_examples() -> None:
-    result = doctest.testmod(sphinx_cjk_aware, verbose=False)
+    result = doctest.testmod(_charclass, verbose=False)
     assert result.failed == 0
     assert result.attempted > 0
