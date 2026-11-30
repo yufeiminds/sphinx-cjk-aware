@@ -8,6 +8,10 @@ updates:
     groups:
       python-dependencies:
         patterns: ["*"]
+    ignore:
+      # docutils is constrained by Sphinx (<0.23); Dependabot's update to
+      # 0.23 cannot resolve and fails the whole group.
+      - dependency-name: "docutils"
 
   - package-ecosystem: "github-actions"
     directory: "/"
