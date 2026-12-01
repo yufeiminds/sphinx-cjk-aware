@@ -91,15 +91,15 @@ msgstr "项目"
 
 #: ../../index.md:25
 msgid "[Source code](https://github.com/yufeiminds/sphinx-cjk-aware)"
-msgstr "[源代码]"
+msgstr "[源代码](https://github.com/yufeiminds/sphinx-cjk-aware)"
 
 #: ../../index.md:26
 msgid "[Issue tracker](https://github.com/yufeiminds/sphinx-cjk-aware/issues)"
-msgstr "[问题跟踪]"
+msgstr "[问题跟踪](https://github.com/yufeiminds/sphinx-cjk-aware/issues)"
 
 #: ../../index.md:27
 msgid ""
 "[Changelog](https://github.com/yufeiminds/sphinx-cjk-"
 "aware/blob/main/CHANGELOG.md)"
-msgstr "[更新日志]"
+msgstr "[更新日志](https://github.com/yufeiminds/sphinx-cjk-aware/blob/main/CHANGELOG.md)"
 
