@@ -1,62 +1,37 @@
 # sphinx-cjk-aware
 
-**CJK-aware inline spacing for Sphinx.** Removes the spaces that inline markup
-needs in order to parse in Chinese and Japanese text, but that those
-typographies do not want to show. Korean is left alone: its spaces are word
-boundaries.
+Translating documentation into Chinese or Japanese runs into a small but
+stubborn problem: the markup that makes a word bold or italic only works when
+it is padded with spaces, and those spaces then show up on the finished page.
+`sphinx-cjk-aware` removes them after parsing, leaving sources and translation
+catalogs exactly as their authors wrote them.
 
-## Installation
+It is a Sphinx extension for Chinese and Japanese documentation. Korean is
+left as written, because its spaces are word boundaries. The story behind it —
+the Diátaxis translation, and the review that changed the design — is in
+[Why this extension exists](explanation/origin.md).
 
-```bash
-uv add --dev sphinx-cjk-aware
-# or
-pip install sphinx-cjk-aware
-```
+## Start by need
 
-## Usage
+| I want to… | Read |
+| --- | --- |
+| build a small page and see the extension work | [Tutorials](tutorials/index.md) |
+| apply it to an existing or translated project | [How-to guides](how-to-guides/index.md) |
+| look up the exact behaviour | [Reference](reference/index.md) |
+| understand why the spaces appear | [Explanation](explanation/index.md) |
 
-```python
-# conf.py
-extensions = [
-    # ...
-    "sphinx_cjk_aware",
-]
-```
-
-There is nothing to configure.
-
-## The problem
-
-reStructuredText — like CommonMark, cf.
-[markdown-cjk-friendly](https://github.com/tats-u/markdown-cjk-friendly) —
-recognises inline markup only when its delimiters sit next to whitespace or
-punctuation. Chinese and Japanese characters count as neither, so emphasis
-has to be padded to parse:
-
-```rst
-即它 *为什么* 有效        →  即它 <em>为什么</em> 有效
-```
-
-The padding then shows on the page. Translations hit the same thing in a
-subtler way: Sphinx re-parses every `msgstr`, so `*...*` in a catalog becomes
-real emphasis — together with the spaces that made it recognisable.
-
-This page runs the extension itself, so the next paragraph is written as
-`即它 *为什么* 有效。` and renders glued:
-
-> 即它 *为什么* 有效。
-
-## Handled cases
-
-```{toctree}
-:maxdepth: 1
-
-behaviour
-how-it-works
-```
-
-## Links
+## Project
 
 - [Source code](https://github.com/yufeiminds/sphinx-cjk-aware)
 - [Issue tracker](https://github.com/yufeiminds/sphinx-cjk-aware/issues)
 - [Changelog](https://github.com/yufeiminds/sphinx-cjk-aware/blob/main/CHANGELOG.md)
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+tutorials/index
+how-to-guides/index
+reference/index
+explanation/index
+```

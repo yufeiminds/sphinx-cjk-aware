@@ -1,0 +1,10 @@
+.language-switcher {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.wy-side-nav-search .language-switcher a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid rgb(255 255 255 / 60%);
+}

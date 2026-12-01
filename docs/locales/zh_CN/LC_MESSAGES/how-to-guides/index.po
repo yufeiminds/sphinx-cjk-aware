@@ -1,0 +1,30 @@
+# Chinese (Simplified) translations for sphinx-cjk-aware.
+# This file is distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: sphinx-cjk-aware 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/yufeiminds/sphinx-cjk-aware/issues"
+"\n"
+"POT-Creation-Date: 2026-11-30 18:41+0800\n"
+"PO-Revision-Date: 2026-11-30 10:41+0000\n"
+"Last-Translator: Yufei Li <yufeiminds@gmail.com>\n"
+"Language: zh_Hans_CN\n"
+"Language-Team: Chinese (Simplified)\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../how-to-guides/index.md:1
+msgid "How-to guides"
+msgstr "操作指南"
+
+#: ../../how-to-guides/index.md:3
+msgid ""
+"These guides assume the extension is installed. Each one starts from a real"
+" goal and stops when the goal is met; background is linked, not repeated. "
+"If you are still deciding whether the extension fits your project, start "
+"with the tutorial or the explanation pages instead."
+msgstr "这些指南假设扩展已经安装。每篇都从真实目标出发，目标达成即结束；背景知识用链接给出，不重复。如果你还在判断扩展是否适合你的项目，请先看教程或解释页面。"
+

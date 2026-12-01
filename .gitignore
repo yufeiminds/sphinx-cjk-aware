@@ -25,3 +25,6 @@ docs/_build/
 .DS_Store
 .idea/
 .vscode/
+
+# Compiled documentation catalogs
+docs/locales/**/*.mo

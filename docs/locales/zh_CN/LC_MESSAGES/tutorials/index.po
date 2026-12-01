@@ -1,0 +1,31 @@
+# Chinese (Simplified) translations for sphinx-cjk-aware.
+# This file is distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: sphinx-cjk-aware 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/yufeiminds/sphinx-cjk-aware/issues"
+"\n"
+"POT-Creation-Date: 2026-11-30 18:41+0800\n"
+"PO-Revision-Date: 2026-11-30 10:41+0000\n"
+"Last-Translator: Yufei Li <yufeiminds@gmail.com>\n"
+"Language: zh_Hans_CN\n"
+"Language-Team: Chinese (Simplified)\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../tutorials/index.md:1
+msgid "Tutorials"
+msgstr "教程"
+
+#: ../../tutorials/index.md:3
+msgid ""
+"A tutorial is a lesson. Follow it from the first step to the last and the "
+"extension will be working when you finish; no prior knowledge of the "
+"extension is assumed. The single lesson here builds a real page, shows the "
+"problem, applies the fix, and then checks the boundary where the fix must "
+"not apply."
+msgstr "教程是一节课。从第一步做到最后一步，扩展就会正常工作；不要求事先了解这个扩展。这里唯一的一课会构建一个真实页面，展示问题、应用修复，然后检查修复不应生效的边界。"
+

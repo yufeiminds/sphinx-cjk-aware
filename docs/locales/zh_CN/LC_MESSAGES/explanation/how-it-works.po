@@ -1,0 +1,227 @@
+# Chinese (Simplified) translations for sphinx-cjk-aware.
+# This file is distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: sphinx-cjk-aware 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/yufeiminds/sphinx-cjk-aware/issues"
+"\n"
+"POT-Creation-Date: 2026-11-30 18:41+0800\n"
+"PO-Revision-Date: 2026-11-30 10:41+0000\n"
+"Last-Translator: Yufei Li <yufeiminds@gmail.com>\n"
+"Language: zh_Hans_CN\n"
+"Language-Team: Chinese (Simplified)\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../explanation/how-it-works.md:1
+msgid "How it works"
+msgstr "工作原理"
+
+#: ../../explanation/how-it-works.md:3
+msgid ""
+"The extension has one guiding constraint: it must not change how documents "
+"are parsed. Sources stay valid reStructuredText or Markdown, catalogs stay "
+"untouched, and existing translation memory keeps matching. Everything "
+"happens after parsing, on the document tree that Sphinx is about to render."
+msgstr ""
+"扩展有一条指导原则：不改变文档的解析方式。源码保持合法的 reStructuredText 或 "
+"Markdown，目录保持不动，现有翻译记忆继续匹配。一切都在解析之后发生，作用于 Sphinx 即将渲染的文档树。"
+
+#: ../../explanation/how-it-works.md:8
+msgid "Two passes, two reasons"
+msgstr "两次处理，两个原因"
+
+#: ../../explanation/how-it-works.md:10
+msgid "The pass runs twice during a build."
+msgstr "一次构建中，该处理运行两次。"
+
+#: ../../explanation/how-it-works.md:12
+msgid ""
+"The first run is at `doctree-read`, with priority 490. The toctree "
+"collector listens at priority 500 and copies section titles into the "
+"navigation; by running just before it, the extension ensures that the "
+"heading on the page and the entry in the sidebar are cleaned from the same "
+"text."
+msgstr ""
+"第一次在 `doctree-read`，优先级 490。toctree 收集器在 500 "
+"处监听，把章节标题复制进导航；扩展刚好在它之前运行，确保页面上的标题与侧边栏中的条目来自同一段已清理的文本。"
+
+#: ../../explanation/how-it-works.md:17
+msgid ""
+"The second run is at `doctree-resolved`, the last stage before the writer "
+"turns the tree into HTML, LaTeX or text. Translations have been applied by "
+"then, cross-references are resolved, and the tree is final. Anything the "
+"first pass missed — content introduced by a later transform, for example — "
+"is caught here."
+msgstr ""
+"第二次在 `doctree-resolved`，也就是写入器把树变成 HTML、LaTeX "
+"或文本之前的最后阶段。此时翻译已经应用，交叉引用已经解析，树已是最终形态。第一次处理遗漏的内容——例如后续 transform "
+"引入的内容——会在这里被捕获。"
+
+#: ../../explanation/how-it-works.md:23
+msgid ""
+"Both passes are idempotent: a seam that has already been cleaned has no "
+"whitespace run left to remove. The work is per document, so parallel reads "
+"and writes are safe."
+msgstr "两次处理都是幂等的：已经清理过的接缝没有空白串可删。工作按文档进行，因此并行读写是安全的。"
+
+#: ../../explanation/how-it-works.md:27
+msgid "The seam rule"
+msgstr "接缝规则"
+
+#: ../../explanation/how-it-works.md:29
+msgid ""
+"The extension walks every element and looks at adjacent children. When a "
+"`Text` node sits next to an inline element — emphasis, strong, literal, "
+"reference, role — it examines the whitespace at the boundary."
+msgstr "扩展遍历每个元素，检查相邻子节点。当 `Text` 节点紧邻行内元素——强调、加粗、字面量、引用、角色——它会检查边界处的空白。"
+
+#: ../../explanation/how-it-works.md:33
+msgid ""
+"The rule is deliberately two-sided. A run is removed only when the "
+"character on the text side and the character at the element's edge both "
+"belong to a writing system that does not use word spaces. That single "
+"condition is what keeps Korean and Latin text intact: if either side is a "
+"space-using script, the seam is left alone."
+msgstr "规则刻意是双向的。只有当文本一侧的字符与元素边缘的字符都属于不使用词间空格的文字系统时，才删除空白串。正是这个条件保住了韩文和拉丁文本：只要任一侧是使用空格的文字，接缝就不会被改动。"
+
+#: ../../explanation/how-it-works.md:39
+msgid ""
+"The edge character comes from `astext()`, so nested content and elements "
+"that render their own text behave naturally. Elements that render nothing "
+"visible, such as an image without alt text or an inline target, keep the "
+"neighbouring space, because there is no visible edge to compare."
+msgstr ""
+"边缘字符取自 `astext()`，因此嵌套内容以及自行渲染文本的元素都能自然处理。不渲染可见内容的元素，例如没有 alt "
+"文本的图片或行内目标，会保留相邻空格，因为没有可见的边缘可供比较。"
+
+#: ../../explanation/how-it-works.md:44
+msgid ""
+"A whitespace-only `Text` node caught between two elements is a special "
+"case: removing it entirely would leave an empty node, so it is blanked "
+"instead. This is what makes `**甲** **乙**` render as `甲乙`. The "
+"[specification](../reference/specification.md) lists every handled case "
+"with its source and rendered result."
+msgstr ""
+"仅含空白的 `Text` 节点夹在两个元素之间是特例：完全删除会留下空节点，因此改为清空。这就是 `**甲** **乙**` 渲染为 `甲乙` "
+"的原因。[规格说明](../reference/specification.md)列出了每个已处理场景及其源码与渲染结果。"
+
+#: ../../explanation/how-it-works.md:50
+msgid "Character classification"
+msgstr "字符分类"
+
+#: ../../explanation/how-it-works.md:52
+msgid ""
+"The character table is explicit rather than heuristic. It lists Unicode "
+"blocks whose scripts are written without inter-character spaces:"
+msgstr "字符表是显式的，而不是启发式的。它列出不使用字符间空格的文字系统的 Unicode 区块："
+
+#: ../../explanation/how-it-works.md:55
+msgid ""
+"Han characters, including the compatibility ideographs and the "
+"supplementary-plane extensions;"
+msgstr "汉字，包括兼容表意文字与补充平面扩展；"
+
+#: ../../explanation/how-it-works.md:57
+msgid "hiragana and katakana, including the halfwidth and extended forms;"
+msgstr "平假名与片假名，包括半角与扩展形式；"
+
+#: ../../explanation/how-it-works.md:58
+msgid "bopomofo;"
+msgstr "注音；"
+
+#: ../../explanation/how-it-works.md:59
+msgid ""
+"the punctuation those scripts share: CJK symbols, fullwidth forms, and the "
+"ambiguous-width marks `—— …… “” ·`."
+msgstr "这些文字共用的标点：CJK 符号、全角形式，以及歧义宽度的 `—— …… “” ·`。"
+
+#: ../../explanation/how-it-works.md:62
+msgid ""
+"An earlier version classified characters by East Asian Width and Unicode "
+"category. That was compact, but it swept Hangul in: Hangul is wide and is a"
+" letter, yet Korean uses spaces. The explicit table makes the exclusion "
+"structural rather than a patch, and makes the policy reviewable: a reader "
+"can see exactly which ranges qualify. A missing range can only leave a "
+"space in place; it can never remove a needed one."
+msgstr ""
+"早先的版本按东亚宽度和 Unicode 类别分类。那很紧凑，但把 Hangul 也扫了进来：Hangul "
+"是宽字符，也是字母，可是韩文使用空格。显式的表让排除成为结构性的，而不是补丁，也让规则可审查：读者能准确看到哪些范围符合条件。表中遗漏某个范围只会让空格保留在原处，绝不会删除必需的空格。"
+
+#: ../../explanation/how-it-works.md:69
+msgid "What is skipped"
+msgstr "跳过的内容"
+
+#: ../../explanation/how-it-works.md:71
+msgid "Two things are deliberately left alone."
+msgstr "有两类内容被刻意保持原样。"
+
+#: ../../explanation/how-it-works.md:73
+msgid ""
+"Literal content — `literal_block`, which includes parsed literals, and math"
+" blocks — is skipped because whitespace there is significant. Changing it "
+"would alter code and formulas."
+msgstr "字面量内容——`literal_block`（包括 parsed literal）与数学块——会被跳过，因为那里的空白有意义；改动它会改变代码和公式。"
+
+#: ../../explanation/how-it-works.md:77
+msgid ""
+"The `gettext` builder is skipped as well. It extracts messages from "
+"`rawsource`, which this pass never modifies, so there is nothing to gain, "
+"and skipping keeps the intent explicit: the message catalogs are the "
+"translators' domain."
+msgstr ""
+"`gettext` 构建器同样被跳过。它从 `rawsource` "
+"提取消息，而本次处理从不修改它，因此没有收益；跳过也让意图更明确：消息目录是译者的领域。"
+
+#: ../../explanation/how-it-works.md:82
+msgid "Limitations"
+msgstr "限制"
+
+#: ../../explanation/how-it-works.md:84
+msgid ""
+"The approach cannot repair markup that never parsed. `中文*强调*中文` is plain "
+"text to the parser; by the time the extension sees the tree, the asterisks "
+"are already text, and there is no emphasis node to clean around. The source"
+" needs at least the padding that makes the markup parse."
+msgstr ""
+"这种方法无法修复从未解析的标记。`中文*强调*中文` "
+"对解析器来说只是纯文本；当扩展看到这棵树时，星号已经是文本，没有强调节点可供清理。源码至少需要让标记能够解析的补齐。"
+
+#: ../../explanation/how-it-works.md:89
+msgid ""
+"Korean word spacing is never modified, which means in-word emphasis — the "
+"case where a Korean word is emphasised partway through, as in `*고찰*할` — "
+"cannot be expressed with `*...*` without adding a visible space. That is a "
+"limit of the markup language, not something a post-processing pass can fix."
+msgstr ""
+"韩文词间空格永不修改，这意味着词内强调——韩文单词中途被强调的情况，如 `*고찰*할`——无法在不添加可见空格的情况下用 `*...*` "
+"表达。这是标记语言的限制，而不是后处理能解决的问题。"
+
+#: ../../explanation/how-it-works.md:94
+msgid "Alternatives and lineage"
+msgstr "替代方案与渊源"
+
+#: ../../explanation/how-it-works.md:96
+msgid ""
+"The design follows [sphinx-cjkspace](https://github.com/seisman/sphinx-"
+"cjkspace), which joins newline-induced spaces between CJK characters. That "
+"is a different problem — it concerns plain text, not markup — and the two "
+"extensions can be used together."
+msgstr ""
+"设计沿用 [sphinx-cjkspace](https://github.com/seisman/sphinx-cjkspace)，它拼接 CJK "
+"字符之间由换行引入的空格。那是另一个问题——它关乎纯文本而不是标记——两个扩展可以一起使用。"
+
+#: ../../explanation/how-it-works.md:102
+msgid ""
+"The alternative approach is parser-level, as in [markdown-cjk-"
+"friendly](https://github.com/tats-u/markdown-cjk-friendly). It changes the "
+"recognition rules themselves, so markup that never parsed works without "
+"padding. It is the more complete fix, at the cost of replacing the parser "
+"and limiting which toolchains can adopt it."
+msgstr ""
+"另一种是解析器层面的做法，如 [markdown-cjk-friendly](https://github.com/tats-u/markdown-"
+"cjk-friendly)。它直接修改识别规则，让从未解析的标记无需补齐也能工作。这是更彻底的修复，代价是替换解析器，并限制能够采用它的工具链。"
+

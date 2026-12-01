@@ -1,0 +1,140 @@
+# Chinese (Simplified) translations for sphinx-cjk-aware.
+# This file is distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: sphinx-cjk-aware 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/yufeiminds/sphinx-cjk-aware/issues"
+"\n"
+"POT-Creation-Date: 2026-11-30 18:41+0800\n"
+"PO-Revision-Date: 2026-11-30 10:41+0000\n"
+"Last-Translator: Yufei Li <yufeiminds@gmail.com>\n"
+"Language: zh_Hans_CN\n"
+"Language-Team: Chinese (Simplified)\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../tutorials/get-started.md:1
+msgid "Get started with sphinx-cjk-aware"
+msgstr "开始使用 sphinx-cjk-aware"
+
+#: ../../tutorials/get-started.md:3
+msgid ""
+"In this tutorial we will build a one-page Sphinx site, write a Chinese "
+"sentence with an emphasised word, and end up with a page where the emphasis"
+" is glued to the surrounding text. Then we will repeat the exercise with a "
+"Korean sentence and see the opposite result: the spaces stay. The whole "
+"thing takes a few minutes and needs nothing but Python and Sphinx."
+msgstr ""
+"在本教程中，我们会构建一个只有一页的 Sphinx "
+"站点，写下一句带强调的中文，最终得到一个强调与周围文字紧排的页面。然后我们用一句韩文重复同样的过程，并看到相反的结果：空格保留。整个过程只需几分钟，只需要"
+" Python 和 Sphinx。"
+
+#: ../../tutorials/get-started.md:9
+msgid "Create a project"
+msgstr "创建项目"
+
+#: ../../tutorials/get-started.md:11
+msgid ""
+"We start with an empty directory and a virtual environment. Install Sphinx "
+"and the extension into it:"
+msgstr "我们从一个空目录和虚拟环境开始，在其中安装 Sphinx 和这个扩展："
+
+#: ../../tutorials/get-started.md:22
+msgid "Two files are enough for a Sphinx site. Create `conf.py`:"
+msgstr "一个 Sphinx 站点只需要两个文件。创建 `conf.py`："
+
+#: ../../tutorials/get-started.md:28
+msgid ""
+"Create `index.rst`. The sentence uses the padding that makes the emphasis "
+"parse — one space on each side:"
+msgstr "创建 `index.rst`。这句话使用了让强调能够解析的补齐——两侧各一个空格："
+
+#: ../../tutorials/get-started.md:38
+msgid "Build the page"
+msgstr "构建页面"
+
+#: ../../tutorials/get-started.md:44
+msgid ""
+"Open `_build/html/index.html`. The sentence has a gap on each side of the "
+"emphasis:"
+msgstr "打开 `_build/html/index.html`。句子在强调两侧各有一个空隙："
+
+#: ../../tutorials/get-started.md:51
+msgid ""
+"That is the workaround showing through. reStructuredText only recognises "
+"`*...*` when it is surrounded by whitespace, so the spaces are doing real "
+"work — and then being rendered."
+msgstr ""
+"这就是变通做法露出的痕迹。reStructuredText 只有在 `*...*` "
+"两侧是空白时才会识别它，因此这些空格确实在起作用——然后又被渲染了出来。"
+
+#: ../../tutorials/get-started.md:55
+msgid "Enable the extension"
+msgstr "启用扩展"
+
+#: ../../tutorials/get-started.md:57
+msgid "Add one line to `conf.py`:"
+msgstr "在 `conf.py` 中添加一行："
+
+#: ../../tutorials/get-started.md:63
+msgid "Build again, forcing a fresh read of the sources:"
+msgstr "再次构建，强制重新读取源文件："
+
+#: ../../tutorials/get-started.md:69
+msgid "The same sentence now renders without gaps:"
+msgstr "同一句话现在渲染时没有空隙："
+
+#: ../../tutorials/get-started.md:75
+msgid ""
+"The source did not change. The extension removed the padding after parsing,"
+" when it was safe to do so."
+msgstr "源码没有变化。扩展在解析之后删除了补齐，此时这样做是安全的。"
+
+#: ../../tutorials/get-started.md:78
+msgid "Check the boundary"
+msgstr "检查边界"
+
+#: ../../tutorials/get-started.md:80
+msgid "Now replace the sentence with a Korean one and rebuild:"
+msgstr "现在把句子换成韩文并重新构建："
+
+#: ../../tutorials/get-started.md:89
+msgid "The page keeps both spaces:"
+msgstr "页面保留了两个空格："
+
+#: ../../tutorials/get-started.md:95
+msgid ""
+"Korean separates words with spaces, so the spaces around the emphasis are "
+"part of the sentence. The extension recognised that and left them alone."
+msgstr "韩文用空格分隔单词，因此强调两侧的空格是句子的一部分。扩展识别出了这一点，没有改动它们。"
+
+#: ../../tutorials/get-started.md:98
+msgid "Where to next"
+msgstr "接下来"
+
+#: ../../tutorials/get-started.md:100
+msgid ""
+"The tutorial ends here: you have a page that renders Chinese the way a "
+"Chinese reader expects, and a Korean sentence that still reads correctly. "
+"From here, jump to the task you actually need:"
+msgstr "教程到这里结束：你得到了一个按中文读者期待渲染的页面，以及一句仍然正确的韩文。接下来，直接跳到你真正需要的任务："
+
+#: ../../tutorials/get-started.md:104
+msgid ""
+"Apply the extension to translated documentation: [How to apply the "
+"extension to translated documentation](../how-to-guides/translations.md)"
+msgstr "把扩展应用到已翻译的文档：[如何将扩展应用到翻译文档](../how-to-guides/translations.md)"
+
+#: ../../tutorials/get-started.md:105
+msgid "Look up every handled case: [Specification](../reference/specification.md)"
+msgstr "查阅所有已处理的场景：[规格说明](../reference/specification.md)"
+
+#: ../../tutorials/get-started.md:106
+msgid ""
+"Understand the parsing problem: [Why the spaces appear](../explanation/why-"
+"spaces-appear.md)"
+msgstr "理解解析问题：[空格为什么会出现](../explanation/why-spaces-appear.md)"
+

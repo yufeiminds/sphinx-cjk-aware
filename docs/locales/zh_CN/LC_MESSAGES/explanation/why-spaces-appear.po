@@ -1,0 +1,183 @@
+# Chinese (Simplified) translations for sphinx-cjk-aware.
+# This file is distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: sphinx-cjk-aware 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/yufeiminds/sphinx-cjk-aware/issues"
+"\n"
+"POT-Creation-Date: 2026-11-30 18:41+0800\n"
+"PO-Revision-Date: 2026-11-30 10:41+0000\n"
+"Last-Translator: Yufei Li <yufeiminds@gmail.com>\n"
+"Language: zh_Hans_CN\n"
+"Language-Team: Chinese (Simplified)\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../explanation/why-spaces-appear.md:1
+msgid "Why the spaces appear"
+msgstr "空格为什么会出现"
+
+#: ../../explanation/why-spaces-appear.md:3
+msgid ""
+"Open a translated Chinese page built with a typical Sphinx setup and you "
+"will eventually find a sentence like this:"
+msgstr "打开一个用常见 Sphinx 配置构建的中文翻译页面，你迟早会看到这样的句子："
+
+#: ../../explanation/why-spaces-appear.md:10
+msgid ""
+"The emphasis is there, but so are two gaps. They look like a mistake in the"
+" translation. They are not: they are the visible remains of a workaround, "
+"and the workaround exists because of a rule shared by reStructuredText and "
+"CommonMark."
+msgstr ""
+"强调是在的，但两侧还有两个空隙。它们看起来像翻译错误，其实不是：那是一种变通做法留下的痕迹，而这种变通源于 reStructuredText 和 "
+"CommonMark 共有的一条规则。"
+
+#: ../../explanation/why-spaces-appear.md:15
+msgid "The parsing rule"
+msgstr "解析规则"
+
+#: ../../explanation/why-spaces-appear.md:17
+msgid ""
+"Both markup languages decide whether a delimiter can open or close emphasis"
+" by looking at the characters around it. A delimiter may open emphasis when"
+" it is followed by something that is not whitespace, and it may close when "
+"it is preceded by something that is not whitespace. The details differ "
+"slightly between the two languages, but the intent is the same: `*` is "
+"markup only at a word boundary."
+msgstr ""
+"两种标记语言都通过观察定界符两侧的字符，来决定它能否开启或结束强调。定界符后面不是空白时才能开启，前面不是空白时才能结束。两种语言的细节略有不同，但意图相同：`*`"
+" 只在词边界处才是标记。"
+
+#: ../../explanation/why-spaces-appear.md:24
+msgid ""
+"A Chinese or Japanese character is a letter, not whitespace and not "
+"punctuation. In `中文*强调*中文` the first `*` is surrounded by letters on both "
+"sides, so it is not recognised as an opening delimiter, and the asterisks "
+"are printed as they are. The same happens at the end of a sentence, where "
+"`。` is punctuation but the following character may still be a letter."
+msgstr ""
+"中文或日文字符是字母，不是空白，也不是标点。在 `中文*强调*中文` 中，第一个 `*` "
+"两侧都是字母，因此不会被识别为开启定界符，星号就原样打印出来。句末也一样：`。` 是标点，但紧随其后的字符可能仍是字母。"
+
+#: ../../explanation/why-spaces-appear.md:30
+msgid "The workaround is to insert spaces:"
+msgstr "变通办法是插入空格："
+
+#: ../../explanation/why-spaces-appear.md:36
+msgid ""
+"The delimiters now touch whitespace and the markup parses. The cost is that"
+" the spaces are part of the text: they are rendered, and Chinese and "
+"Japanese typography puts no space between characters. The reader sees a gap"
+" that the author never wanted."
+msgstr "定界符现在紧邻空白，标记就能解析了。代价是这些空格成了正文的一部分：它们会被渲染，而中文和日文排版在字符之间不放空格。读者会看到一个作者从未想要的空隙。"
+
+#: ../../explanation/why-spaces-appear.md:41
+msgid "Why translations make it worse"
+msgstr "为什么翻译让它更严重"
+
+#: ../../explanation/why-spaces-appear.md:43
+msgid ""
+"In a monolingual source this happens occasionally. In a translation "
+"pipeline it happens systematically, for two reasons."
+msgstr "在单语源码中，这偶尔发生；在翻译流水线中，它系统性地发生，原因有两个。"
+
+#: ../../explanation/why-spaces-appear.md:46
+msgid ""
+"First, the English source already contains spaces around its emphasis. A "
+"translator who keeps the surrounding structure naturally keeps the spaces "
+"too, even though the target language does not need them."
+msgstr "第一，英文源码本来就在强调两侧有空格。译者若保留原有结构，自然也会保留空格，即使目标语言并不需要。"
+
+#: ../../explanation/why-spaces-appear.md:50
+msgid ""
+"Second, Sphinx does not store translated paragraphs as pre-rendered HTML. "
+"It re-parses every `msgstr` with the reStructuredText parser. A translator "
+"who writes `它 *有效* 得很` gets real emphasis, together with the spaces that "
+"made the markup parse. The gap becomes part of the published page."
+msgstr ""
+"第二，Sphinx 不会把翻译段落保存为已渲染的 HTML；它会用 reStructuredText 解析器重新解析每一条 `msgstr`。写下 "
+"`它 *有效* 得很` 的译者会得到真正的强调，连同让标记得以解析的空格。这个空隙于是成为发布页面的一部分。"
+
+#: ../../explanation/why-spaces-appear.md:55
+msgid ""
+"Translators working in Transifex, Crowdin or a similar platform often "
+"cannot preview the rendered result, and the markup rules are easy to miss. "
+"Adding padding is the safe choice while editing; the page is where it "
+"becomes visible."
+msgstr ""
+"在 Transifex、Crowdin "
+"或类似平台工作的译者常常无法预览渲染结果，标记规则也很容易被忽略。编辑时补上空格是安全的选择；页面是它变得可见的地方。"
+
+#: ../../explanation/why-spaces-appear.md:60
+msgid "Why Korean is different"
+msgstr "为什么韩文不同"
+
+#: ../../explanation/why-spaces-appear.md:62
+msgid ""
+"Korean separates words with spaces. In `요리를 하는 *동안* 읽는 책`, the two spaces "
+"around the emphasis are word boundaries: `하는`, `동안` and `읽는` are separate "
+"words, and removing the spaces would change the sentence. A rule that "
+"treated every CJK character alike would quietly corrupt Korean pages."
+msgstr ""
+"韩文用空格分隔单词。在 `요리를 하는 *동안* 읽는 책` 中，强调两侧的两个空格是词边界：`하는`、`동안`、`읽는` "
+"是各自独立的词，删掉空格会改变句子。若规则对所有 CJK 字符一视同仁，就会悄悄破坏韩文页面。"
+
+#: ../../explanation/why-spaces-appear.md:67
+msgid ""
+"Latin text is in the same position. The space in `中文 *English* 中文` is "
+"desirable: it separates scripts that read differently. Removing it would "
+"make the page worse, not better."
+msgstr "拉丁文字同理。`中文 *English* 中文` 中的空格是理想的：它分隔了阅读方式不同的文字系统。删掉它只会让页面更糟。"
+
+#: ../../explanation/why-spaces-appear.md:71
+msgid ""
+"This is why the extension does not ask \"is this CJK?\" but \"is this a "
+"writing system that puts no space between characters?\" The answer is yes "
+"for Han, kana and bopomofo, and no for Hangul, Latin and most other "
+"scripts."
+msgstr ""
+"这就是为什么扩展不问“这是不是 "
+"CJK？”，而问“这种文字系统是否在字符之间不放空格？”。汉字、假名和注音的答案是“是”，Hangul、拉丁以及大多数其他文字系统的答案是“否”。"
+
+#: ../../explanation/why-spaces-appear.md:75
+msgid "The trade-off"
+msgstr "取舍"
+
+#: ../../explanation/why-spaces-appear.md:77
+msgid "There are two broad ways to solve the problem."
+msgstr "解决这个问题大致有两条路。"
+
+#: ../../explanation/why-spaces-appear.md:79
+msgid ""
+"One is to change the parser, so that `中文*强调*中文` is recognised without "
+"padding. [markdown-cjk-friendly](https://github.com/tats-u/markdown-cjk-"
+"friendly) does exactly that for CommonMark and its implementations. It "
+"fixes the root cause, but it replaces a core piece of the toolchain and "
+"only helps projects that can adopt the modified parser."
+msgstr ""
+"一条是修改解析器，让 `中文*强调*中文` 不加补齐也能被识别。[markdown-cjk-"
+"friendly](https://github.com/tats-u/markdown-cjk-friendly) 就为 CommonMark "
+"及其实现做了这件事。它解决了根因，但替换了工具链的核心部分，只帮助能够采用修改版解析器的项目。"
+
+#: ../../explanation/why-spaces-appear.md:85
+msgid ""
+"The other is to keep the parser and clean up afterwards. That is what this "
+"extension does. It preserves compatibility with existing sources, catalogs "
+"and translation memory, and it works with both reStructuredText and "
+"Markdown. The price is that a paragraph which never parsed cannot be "
+"repaired: if the source has no spaces at all, there is nothing for the "
+"post-processing to remove."
+msgstr ""
+"另一条是保留解析器，事后清理。这就是本扩展的做法。它保持对现有源码、目录和翻译记忆的兼容，并且同时适用于 reStructuredText 和 "
+"Markdown。代价是从未解析的段落无法修复：如果源码完全没有空格，后处理就没有可删除的东西。"
+
+#: ../../explanation/why-spaces-appear.md:92
+msgid ""
+"For translated documentation, where the padding is already present and the "
+"catalogs must keep matching, the second route is the pragmatic one."
+msgstr "对于翻译文档，补齐已经存在、目录又必须继续匹配，第二条路是务实的选择。"
+

@@ -1,0 +1,137 @@
+# Chinese (Simplified) translations for sphinx-cjk-aware.
+# This file is distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: sphinx-cjk-aware 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/yufeiminds/sphinx-cjk-aware/issues"
+"\n"
+"POT-Creation-Date: 2026-11-30 18:41+0800\n"
+"PO-Revision-Date: 2026-11-30 10:41+0000\n"
+"Last-Translator: Yufei Li <yufeiminds@gmail.com>\n"
+"Language: zh_Hans_CN\n"
+"Language-Team: Chinese (Simplified)\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../explanation/origin.md:1
+msgid "Why this extension exists"
+msgstr "为什么会有这个扩展"
+
+#: ../../explanation/origin.md:3
+msgid "A translation problem"
+msgstr "翻译带来的问题"
+
+#: ../../explanation/origin.md:5
+msgid ""
+"The Diátaxis framework is translated into Chinese and other languages in "
+"the [diataxis-documentation-framework](https://github.com/evildmp/diataxis-"
+"documentation-framework) repository. While working on that translation, a "
+"small but persistent defect kept appearing in the rendered pages: words "
+"that were meant to stand out sat inside visible spaces. A sentence that "
+"should read `即它<em>为什么</em>有效` instead read `即它 <em>为什么</em> 有效`."
+msgstr ""
+"Diátaxis 框架在 [diataxis-documentation-framework](https://github.com/evildmp"
+"/diataxis-documentation-framework) "
+"仓库中被翻译成中文和其他语言。在翻译过程中，渲染出的页面上反复出现一个小而顽固的缺陷：本该突出的词，被包在可见的空格里。本该读作 "
+"`即它<em>为什么</em>有效` 的句子，变成了 `即它 <em>为什么</em> 有效`。"
+
+#: ../../explanation/origin.md:12
+msgid ""
+"The cause was not the translation itself, but the way the markup is "
+"written. reStructuredText and CommonMark only recognise emphasis when the "
+"`*` delimiters touch whitespace or punctuation. A Chinese or Japanese "
+"character is neither, so `中文*强调*中文` stays literal asterisks. To make the "
+"markup work, the translator adds spaces around it — and Sphinx then renders"
+" those spaces along with the emphasis. The page is technically correct and "
+"typographically wrong at the same time."
+msgstr ""
+"原因不在翻译本身，而在标记的写法。reStructuredText 和 CommonMark 只有在 `*` "
+"定界符紧邻空白或标点时，才会识别强调。中文或日文字符两者都不是，因此 `中文*强调*中文` "
+"只会留下字面星号。为了让标记生效，译者在其两侧加上空格——Sphinx 随后把这些空格连同强调一起渲染出来。页面在技术上正确，在排版上却是错的。"
+
+#: ../../explanation/origin.md:20
+msgid "From workaround to extension"
+msgstr "从变通到扩展"
+
+#: ../../explanation/origin.md:22
+msgid ""
+"The first attempts were manual: edit a translated paragraph, rebuild, look "
+"at the page, repeat. That does not scale. The translation has dozens of "
+"paragraphs, several target languages, and every new translation "
+"reintroduces the same padding. It also puts the burden on translators, who "
+"often work in Transifex and cannot see the rendered result at all."
+msgstr ""
+"最初的尝试是手动的：改一段译文，重新构建，看一眼页面，再重复。这无法规模化。翻译有几十个段落、多个目标语言，而且每一条新译文都会重新引入同样的补齐。它还把负担压在译者身上，而译者常常在"
+" Transifex 里工作，根本看不到渲染结果。"
+
+#: ../../explanation/origin.md:28
+msgid ""
+"The idea that became this package follows [sphinx-"
+"cjkspace](https://github.com/seisman/sphinx-cjkspace): leave the parser "
+"alone, and clean the document tree at the end of the build. That keeps the "
+"source readable, the catalogs unchanged, and the fix in one place."
+msgstr ""
+"最终成为这个包的想法沿用了 [sphinx-cjkspace](https://github.com/seisman/sphinx-"
+"cjkspace)：不动解析器，在构建结束时清理文档树。这样源码保持可读，目录保持不变，修复集中在一处。"
+
+#: ../../explanation/origin.md:33
+msgid ""
+"The original work landed in the Diátaxis repository as [pull request "
+"#174](https://github.com/evildmp/diataxis-documentation-"
+"framework/pull/174). During review, Daniele Procida pointed at a Korean "
+"sentence — `하는 *동안* 읽는` — where the spaces around the emphasis are real "
+"word boundaries. A rule that removed every \"CJK\" space would have broken "
+"Korean. That comment shaped the character model used here: the extension "
+"classifies writing systems, not languages, and leaves Hangul alone."
+msgstr ""
+"最初的工作以 [pull request #174](https://github.com/evildmp/diataxis-"
+"documentation-framework/pull/174) 的形式进入了 Diátaxis 仓库。评审时，Daniele Procida "
+"指出了一句韩文——`하는 *동안* "
+"읽는`——其中强调两侧的空格是真实的词边界。若规则删除所有“CJK”空格，就会破坏韩文。这条评论塑造了这里的字符模型：扩展按文字系统分类，而不是按语言，并让"
+" Hangul 保持原样。"
+
+#: ../../explanation/origin.md:41
+msgid "What it is, and what it is not"
+msgstr "它是什么，不是什么"
+
+#: ../../explanation/origin.md:43
+msgid ""
+"It is a small post-processing pass: two hooks, a table of Unicode blocks, "
+"and a rule about the seam between text and inline markup. It is not a "
+"parser change, not a general CJK line-breaking tool, and not a translation "
+"service. The sources and catalogs stay exactly as their authors wrote them;"
+" only the rendered page changes."
+msgstr ""
+"它是一道很小的后处理：两个钩子、一张 Unicode 区块表，以及一条关于文本与行内标记接缝的规则。它不是解析器改动，不是通用的 CJK "
+"断行工具，也不是翻译服务。源码和目录保持作者写下的样子，只有渲染出的页面发生变化。"
+
+#: ../../explanation/origin.md:49
+msgid ""
+"Because the extension works on the document tree rather than on HTML, the "
+"same behaviour applies to every builder, and the same rules hold for "
+"reStructuredText and Markdown sources. The cost is a deliberately narrow "
+"scope: markup that never parsed cannot be repaired afterwards, and spaces "
+"that are genuinely part of the prose are never removed."
+msgstr ""
+"由于扩展处理的是文档树而不是 HTML，同样的行为适用于所有构建器，同样的规则也适用于 reStructuredText 和 Markdown "
+"源码。代价是刻意收窄的范围：从未解析的标记无法事后修复，真正属于正文的空格也永远不会被删除。"
+
+#: ../../explanation/origin.md:55
+msgid "Further reading"
+msgstr "延伸阅读"
+
+#: ../../explanation/origin.md:57
+msgid "[Why the spaces appear](why-spaces-appear.md) — the parsing rule in detail"
+msgstr "[空格为什么会出现](why-spaces-appear.md) — 解析规则的细节"
+
+#: ../../explanation/origin.md:58
+msgid "[How it works](how-it-works.md) — the design and its trade-offs"
+msgstr "[工作原理](how-it-works.md) — 设计与取舍"
+
+#: ../../explanation/origin.md:59
+msgid "[Specification](../reference/specification.md) — every handled case"
+msgstr "[规格说明](../reference/specification.md) — 所有已处理的场景"
+

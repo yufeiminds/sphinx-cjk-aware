@@ -1,0 +1,350 @@
+# Chinese (Simplified) translations for sphinx-cjk-aware.
+# This file is distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: sphinx-cjk-aware 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/yufeiminds/sphinx-cjk-aware/issues"
+"\n"
+"POT-Creation-Date: 2026-11-30 18:41+0800\n"
+"PO-Revision-Date: 2026-11-30 10:41+0000\n"
+"Last-Translator: Yufei Li <yufeiminds@gmail.com>\n"
+"Language: zh_Hans_CN\n"
+"Language-Team: Chinese (Simplified)\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../reference/specification.md:1
+msgid "Specification"
+msgstr "规格说明"
+
+#: ../../reference/specification.md:3
+msgid ""
+"This page describes the extension exactly as it behaves. It is the "
+"reference for every case the extension handles and every case it "
+"deliberately leaves alone. The paragraphs under “Rendered” are produced by "
+"this page's own build, with `sphinx_cjk_aware` enabled; the code blocks "
+"show the source."
+msgstr ""
+"本页准确描述扩展的行为，是扩展处理的每个场景、以及刻意保持原样的每个场景的参考。“渲染结果”下的段落由本页自身的构建产生，已启用 "
+"`sphinx_cjk_aware`；代码块展示源码。"
+
+#: ../../reference/specification.md:8
+msgid "Registration"
+msgstr "注册"
+
+#: ../../reference/specification.md:10
+msgid "The extension is imported as `sphinx_cjk_aware` and added to `extensions`:"
+msgstr "扩展的导入名是 `sphinx_cjk_aware`，在 `extensions` 中添加："
+
+#: ../../reference/specification.md:16
+msgid ""
+"It connects to `doctree-read` (priority 490) and `doctree-resolved`, has no"
+" configuration values, and declares `parallel_read_safe` and "
+"`parallel_write_safe`."
+msgstr ""
+"它连接到 `doctree-read`（优先级 490）与 `doctree-resolved`，没有配置项，并声明 "
+"`parallel_read_safe` 与 `parallel_write_safe`。"
+
+#: ../../reference/specification.md:20
+msgid "Rule"
+msgstr "规则"
+
+#: ../../reference/specification.md:22
+msgid ""
+"At a seam between a `Text` node and an adjacent inline element, a "
+"whitespace run is removed when both of the following hold:"
+msgstr "在 `Text` 节点与相邻行内元素的接缝处，如果以下两点同时成立，就删除空白串："
+
+#: ../../reference/specification.md:25
+msgid "the character on the text side of the run is written without word spaces;"
+msgstr "空白串在文本一侧的字符属于不使用词间空格的文字；"
+
+#: ../../reference/specification.md:26
+msgid ""
+"the first (or last) character the element renders is written without word "
+"spaces."
+msgstr "元素渲染出的第一个（或最后一个）字符也属于不使用词间空格的文字。"
+
+#: ../../reference/specification.md:29
+msgid ""
+"A whitespace-only `Text` node between two elements is blanked when both "
+"edges are unspaced."
+msgstr "两个元素之间仅含空白的 `Text` 节点，在两侧边缘都属于无空格文字时会被清空。"
+
+#: ../../reference/specification.md:32
+msgid "Cases"
+msgstr "场景"
+
+#: ../../reference/specification.md:34
+msgid "Emphasis in Chinese"
+msgstr "中文强调"
+
+#: ../../reference/specification.md:36 ../../reference/specification.md:51
+#: ../../reference/specification.md:63 ../../reference/specification.md:75
+#: ../../reference/specification.md:87 ../../reference/specification.md:99
+#: ../../reference/specification.md:111 ../../reference/specification.md:123
+#: ../../reference/specification.md:135 ../../reference/specification.md:147
+#: ../../reference/specification.md:162 ../../reference/specification.md:174
+#: ../../reference/specification.md:186 ../../reference/specification.md:204
+#: ../../reference/specification.md:230 ../../reference/specification.md:250
+#: ../../reference/specification.md:264 ../../reference/specification.md:276
+#: ../../reference/specification.md:288 ../../reference/specification.md:300
+#: ../../reference/specification.md:319
+msgid "Source:"
+msgstr "源文件："
+
+#: ../../reference/specification.md:42 ../../reference/specification.md:57
+#: ../../reference/specification.md:69 ../../reference/specification.md:81
+#: ../../reference/specification.md:93 ../../reference/specification.md:105
+#: ../../reference/specification.md:117 ../../reference/specification.md:129
+#: ../../reference/specification.md:141 ../../reference/specification.md:153
+#: ../../reference/specification.md:168 ../../reference/specification.md:180
+#: ../../reference/specification.md:192 ../../reference/specification.md:211
+#: ../../reference/specification.md:236 ../../reference/specification.md:256
+#: ../../reference/specification.md:270 ../../reference/specification.md:282
+#: ../../reference/specification.md:294 ../../reference/specification.md:306
+#: ../../reference/specification.md:325
+msgid "Rendered:"
+msgstr "渲染结果："
+
+#: ../../reference/specification.md:44
+msgid "即它 *为什么* 有效。"
+msgstr "即它 *为什么* 有效。"
+
+#: ../../reference/specification.md:46
+msgid "Without the extension, the same source renders as `即它 <em>为什么</em> 有效。`."
+msgstr "若没有扩展，同一源码会渲染为 `即它 <em>为什么</em> 有效。`。"
+
+#: ../../reference/specification.md:49
+msgid "Emphasis in Japanese"
+msgstr "日文强调"
+
+#: ../../reference/specification.md:59
+msgid "これは *重要* です。"
+msgstr "これは *重要* です。"
+
+#: ../../reference/specification.md:61
+msgid "Strong emphasis"
+msgstr "加粗"
+
+#: ../../reference/specification.md:71
+msgid "都兼具 **实践表达** 与 **概念把握**。"
+msgstr "都兼具 **实践表达** 与 **概念把握**。"
+
+#: ../../reference/specification.md:73
+msgid "Closing before a CJK character"
+msgstr "闭标记后接 CJK 字符"
+
+#: ../../reference/specification.md:83
+msgid "句子 **粗体** 中文。"
+msgstr "句子 **粗体** 中文。"
+
+#: ../../reference/specification.md:85
+msgid "Space after a full stop"
+msgstr "句号后的空格"
+
+#: ../../reference/specification.md:95
+msgid "英文。 **粗体** 结尾。"
+msgstr "英文。 **粗体** 结尾。"
+
+#: ../../reference/specification.md:97
+msgid "Emphasis ending on punctuation"
+msgstr "强调以标点结尾"
+
+#: ../../reference/specification.md:107
+msgid "**这些星号。** 都是因为这个句子。"
+msgstr "**这些星号。** 都是因为这个句子。"
+
+#: ../../reference/specification.md:109
+msgid "Fullwidth parenthesis"
+msgstr "全角括号"
+
+#: ../../reference/specification.md:119
+msgid "句子 **粗体** （注）结尾。"
+msgstr "句子 **粗体** （注）结尾。"
+
+#: ../../reference/specification.md:121
+msgid "Space-only text between spans"
+msgstr "两个 span 之间仅有空格"
+
+#: ../../reference/specification.md:131
+msgid "**甲** **乙** 并列。"
+msgstr "**甲** **乙** 并列。"
+
+#: ../../reference/specification.md:133
+msgid "Text between spans"
+msgstr "两个 span 之间有正文"
+
+#: ../../reference/specification.md:143
+msgid "**甲** 和 **乙** 并列。"
+msgstr "**甲** 和 **乙** 并列。"
+
+#: ../../reference/specification.md:145
+msgid "Em dash and ellipsis"
+msgstr "破折号与省略号"
+
+#: ../../reference/specification.md:155
+msgid "它 *行之有效* —— 无论用户。"
+msgstr "它 *行之有效* —— 无论用户。"
+
+#: ../../reference/specification.md:157
+msgid ""
+"Only the space before the dash is a markup seam; the space after it belongs"
+" to the prose and stays."
+msgstr "只有破折号之前的空格是标记接缝；它之后的空格属于正文，会保留。"
+
+#: ../../reference/specification.md:160
+msgid "Inline literals and roles"
+msgstr "行内字面量与角色"
+
+#: ../../reference/specification.md:170
+msgid "这是 `内嵌代码` 示例。"
+msgstr "这是 `内嵌代码` 示例。"
+
+#: ../../reference/specification.md:172
+msgid "References and links"
+msgstr "引用与链接"
+
+#: ../../reference/specification.md:182
+msgid "即它 [链接](#rule) 有效。"
+msgstr "即它 [链接](#rule) 有效。"
+
+#: ../../reference/specification.md:184
+msgid "Section titles"
+msgstr "章节标题"
+
+#: ../../reference/specification.md:194
+msgid "小节 *强调* 标题"
+msgstr "小节 *强调* 标题"
+
+#: ../../reference/specification.md:196
+msgid ""
+"The heading above is glued, and the navigation copy is produced from the "
+"same cleaned title."
+msgstr "上面的标题已紧排，导航中的副本也来自同一段已清理的标题。"
+
+#: ../../reference/specification.md:198
+msgid "Whitespace forms"
+msgstr "空白形式"
+
+#: ../../reference/specification.md:200
+msgid "Wrapped source lines"
+msgstr "源码换行"
+
+#: ../../reference/specification.md:202
+msgid "A newline before the markup counts as whitespace."
+msgstr "标记之前的换行视为空白。"
+
+#: ../../reference/specification.md:213
+msgid "这是一个很长的句子，在行末换行 *紧接着强调* 然后继续。"
+msgstr "这是一个很长的句子，在行末换行 *紧接着强调* 然后继续。"
+
+#: ../../reference/specification.md:216
+msgid "Fullwidth space"
+msgstr "全角空格"
+
+#: ../../reference/specification.md:218
+msgid ""
+"U+3000 is treated as whitespace. The source form below parses in "
+"reStructuredText and in translated `msgstr` content; the rendered result is"
+" the same as for an ASCII space."
+msgstr "U+3000 按空白处理。下面的写法在 reStructuredText 与翻译 `msgstr` 中都能解析；渲染结果与 ASCII 空格相同。"
+
+#: ../../reference/specification.md:226
+msgid "Runs of spaces"
+msgstr "连续空格"
+
+#: ../../reference/specification.md:228
+msgid "The whole run is removed, not just one space."
+msgstr "整段删除，而不只是一个空格。"
+
+#: ../../reference/specification.md:238
+msgid "即它  *为什么*  有效。"
+msgstr "即它  *为什么*  有效。"
+
+#: ../../reference/specification.md:240
+msgid "Escaped spaces"
+msgstr "转义空格"
+
+#: ../../reference/specification.md:242
+msgid ""
+"An escaped space (`\\ `) is stored NUL-escaped by docutils. It is removed "
+"at a seam like any other whitespace. This form appears in translated "
+"reStructuredText catalogs, not in Markdown sources."
+msgstr ""
+"转义空格（`\\\\ `）由 docutils 以 NUL 转义存储。它和其他空白一样会在接缝处删除。这种写法出现在翻译的 "
+"reStructuredText 目录中，而不是 Markdown 源码里。"
+
+#: ../../reference/specification.md:246
+msgid "Left alone"
+msgstr "保持原样"
+
+#: ../../reference/specification.md:248
+msgid "Korean"
+msgstr "韩文"
+
+#: ../../reference/specification.md:258
+msgid "요리를 하는 *동안* 읽는 책이 아닙니다."
+msgstr "요리를 하는 *동안* 읽는 책이 아닙니다."
+
+#: ../../reference/specification.md:260
+msgid "Hangul separates words with spaces, so both spaces stay."
+msgstr "Hangul 用空格分隔单词，因此两个空格都保留。"
+
+#: ../../reference/specification.md:262
+msgid "English and other Latin-script prose"
+msgstr "英文及其他拉丁文字"
+
+#: ../../reference/specification.md:272
+msgid "It works *well* today."
+msgstr "It works *well* today."
+
+#: ../../reference/specification.md:274
+msgid "The CJK↔Latin space"
+msgstr "CJK↔拉丁之间的空格"
+
+#: ../../reference/specification.md:284
+msgid "中文 *English* 中文。"
+msgstr "中文 *English* 中文。"
+
+#: ../../reference/specification.md:286
+msgid "Wide emoji"
+msgstr "宽 emoji"
+
+#: ../../reference/specification.md:296
+msgid "句子 😀 *强调* 😀 结尾。"
+msgstr "句子 😀 *强调* 😀 结尾。"
+
+#: ../../reference/specification.md:298
+msgid "European accented letters"
+msgstr "欧洲重音字母"
+
+#: ../../reference/specification.md:308
+msgid "Déjà *强调* déjà。"
+msgstr "Déjà *强调* déjà。"
+
+#: ../../reference/specification.md:310
+msgid "Literal content"
+msgstr "字面量内容"
+
+#: ../../reference/specification.md:312
+msgid ""
+"`code-block`, `parsed-literal`, doctest blocks and math are not modified; "
+"whitespace is significant there."
+msgstr "`code-block`、`parsed-literal`、doctest 块与数学公式不会被修改；这些位置的空白有意义。"
+
+#: ../../reference/specification.md:315
+msgid "Plain-text spaces"
+msgstr "普通文本中的空格"
+
+#: ../../reference/specification.md:317
+msgid "Spaces that are not adjacent to inline markup are not touched."
+msgstr "不紧邻行内标记的空格不会被改动。"
+
+#: ../../reference/specification.md:327
+msgid "这是 （注） 说明。"
+msgstr "这是 （注） 说明。"
+

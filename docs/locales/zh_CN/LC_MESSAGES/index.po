@@ -1,0 +1,105 @@
+# Chinese (Simplified) translations for sphinx-cjk-aware.
+# This file is distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: sphinx-cjk-aware 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/yufeiminds/sphinx-cjk-aware/issues"
+"\n"
+"POT-Creation-Date: 2026-11-30 18:41+0800\n"
+"PO-Revision-Date: 2026-11-30 10:41+0000\n"
+"Last-Translator: Yufei Li <yufeiminds@gmail.com>\n"
+"Language: zh_Hans_CN\n"
+"Language-Team: Chinese (Simplified)\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../index.md:1
+msgid "sphinx-cjk-aware"
+msgstr "sphinx-cjk-aware"
+
+#: ../../index.md:3
+msgid ""
+"Translating documentation into Chinese or Japanese runs into a small but "
+"stubborn problem: the markup that makes a word bold or italic only works "
+"when it is padded with spaces, and those spaces then show up on the "
+"finished page. `sphinx-cjk-aware` removes them after parsing, leaving "
+"sources and translation catalogs exactly as their authors wrote them."
+msgstr ""
+"把文档翻译成中文或日文时，会遇到一个小而顽固的问题：让单词加粗或倾斜的标记，只有在两侧补上空格时才能解析，而那些空格随后会出现在成品页面上"
+"。`sphinx-cjk-aware` 在解析之后删除它们，源码和翻译目录保持作者写下的样子。"
+
+#: ../../index.md:9
+msgid ""
+"It is a Sphinx extension for Chinese and Japanese documentation. Korean is "
+"left as written, because its spaces are word boundaries. The story behind "
+"it — the Diátaxis translation, and the review that changed the design — is "
+"in [Why this extension exists](explanation/origin.md)."
+msgstr ""
+"这是一个面向中文和日文文档的 Sphinx 扩展。韩文保持原样，因为它的空格是词边界。背后的故事——Diátaxis "
+"的翻译，以及改变设计的评审——见[为什么会有这个扩展](explanation/origin.md)。"
+
+#: ../../index.md:14
+msgid "Start by need"
+msgstr "按需求开始"
+
+#: ../../index.md
+msgid "I want to…"
+msgstr "我想要…"
+
+#: ../../index.md
+msgid "Read"
+msgstr "阅读"
+
+#: ../../index.md
+msgid "build a small page and see the extension work"
+msgstr "构建一个小页面，看看扩展如何工作"
+
+#: ../../index.md
+msgid "[Tutorials](tutorials/index.md)"
+msgstr "[教程](tutorials/index.md)"
+
+#: ../../index.md
+msgid "apply it to an existing or translated project"
+msgstr "将它应用到现有或已翻译的项目"
+
+#: ../../index.md
+msgid "[How-to guides](how-to-guides/index.md)"
+msgstr "[操作指南](how-to-guides/index.md)"
+
+#: ../../index.md
+msgid "look up the exact behaviour"
+msgstr "查阅确切的行为"
+
+#: ../../index.md
+msgid "[Reference](reference/index.md)"
+msgstr "[参考](reference/index.md)"
+
+#: ../../index.md
+msgid "understand why the spaces appear"
+msgstr "理解空格为什么会出现"
+
+#: ../../index.md
+msgid "[Explanation](explanation/index.md)"
+msgstr "[解释](explanation/index.md)"
+
+#: ../../index.md:23
+msgid "Project"
+msgstr "项目"
+
+#: ../../index.md:25
+msgid "[Source code](https://github.com/yufeiminds/sphinx-cjk-aware)"
+msgstr "[源代码]"
+
+#: ../../index.md:26
+msgid "[Issue tracker](https://github.com/yufeiminds/sphinx-cjk-aware/issues)"
+msgstr "[问题跟踪]"
+
+#: ../../index.md:27
+msgid ""
+"[Changelog](https://github.com/yufeiminds/sphinx-cjk-"
+"aware/blob/main/CHANGELOG.md)"
+msgstr "[更新日志]"
+

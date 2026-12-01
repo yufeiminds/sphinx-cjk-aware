@@ -1,0 +1,69 @@
+# Chinese (Simplified) translations for sphinx-cjk-aware.
+# This file is distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: sphinx-cjk-aware 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/yufeiminds/sphinx-cjk-aware/issues"
+"\n"
+"POT-Creation-Date: 2026-11-30 18:41+0800\n"
+"PO-Revision-Date: 2026-11-30 10:41+0000\n"
+"Last-Translator: Yufei Li <yufeiminds@gmail.com>\n"
+"Language: zh_Hans_CN\n"
+"Language-Team: Chinese (Simplified)\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../how-to-guides/translations.md:1
+msgid "How to apply the extension to translated documentation"
+msgstr "如何将扩展应用到翻译文档"
+
+#: ../../how-to-guides/translations.md:3
+msgid ""
+"A translated Sphinx site often looks almost right: the text is translated, "
+"the structure is intact, and yet emphasis sits inside visible gaps. The "
+"gaps come from the padding that made the markup parse in the catalog. This "
+"guide takes a translated project from that state to a clean page."
+msgstr ""
+"已翻译的 Sphinx "
+"站点常常看起来几乎正确：文字翻好了，结构也完整，唯独强调两侧带着可见的空隙。这些空隙来自目录中让标记得以解析的补齐。本指南把这个状态带到干净的页面。"
+
+#: ../../how-to-guides/translations.md:8
+msgid "Add the extension to `conf.py` if it is not there:"
+msgstr "如果 `conf.py` 中还没有扩展，先添加："
+
+#: ../../how-to-guides/translations.md:14
+msgid ""
+"Keep the padding spaces in the `msgstr` of any translated paragraph that "
+"contains emphasis. Sphinx re-parses each `msgstr`, and those spaces are "
+"what make the markup parse; the extension removes them after parsing."
+msgstr ""
+"在包含强调的译文 `msgstr` 中保留补齐的空格。Sphinx 会重新解析每条 "
+"`msgstr`，正是这些空格让标记能够解析；扩展会在解析之后删除它们。"
+
+#: ../../how-to-guides/translations.md:18
+msgid "Build the translated site:"
+msgstr "构建翻译站点："
+
+#: ../../how-to-guides/translations.md:24
+msgid "Confirm the result in the translated page:"
+msgstr "在翻译页面中确认结果："
+
+#: ../../how-to-guides/translations.md:30
+msgid "Expected output:"
+msgstr "预期输出："
+
+#: ../../how-to-guides/translations.md:36
+msgid ""
+"If a paragraph renders literal asterisks, the markup did not parse; see "
+"[Why the spaces appear](../explanation/why-spaces-appear.md)."
+msgstr "如果某段渲染出字面星号，说明标记没有解析；参见[空格为什么会出现](../explanation/why-spaces-appear.md)。"
+
+#: ../../how-to-guides/translations.md:39
+msgid ""
+"See also: [Specification](../reference/specification.md), "
+"[Compatibility](../reference/compatibility.md)."
+msgstr "另见：[规格说明](../reference/specification.md)、[兼容性](../reference/compatibility.md)。"
+

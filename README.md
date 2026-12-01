@@ -1,6 +1,7 @@
 # sphinx-cjk-aware
 
 [![CI](https://github.com/yufeiminds/sphinx-cjk-aware/actions/workflows/ci.yml/badge.svg)](https://github.com/yufeiminds/sphinx-cjk-aware/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-online-blue)](https://yufeiminds.github.io/sphinx-cjk-aware/)
 [![PyPI](https://img.shields.io/pypi/v/sphinx-cjk-aware)](https://pypi.org/project/sphinx-cjk-aware/)
 [![Python](https://img.shields.io/pypi/pyversions/sphinx-cjk-aware)](https://pypi.org/project/sphinx-cjk-aware/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -113,13 +114,24 @@ builder is skipped, so `.pot` msgids stay verbatim for translators.
 
 ## Development
 
+The environment is managed with [uv](https://docs.astral.sh/uv/); common
+commands are wrapped as [mise](https://mise.jdx.dev/) tasks:
+
 ```bash
-uv sync --all-extras      # create the environment
-uv run pytest             # tests
-uv run ruff check .       # lint
-uv run ruff format .      # format
-uv run sphinx-build -W -b html docs docs/_build/html   # docs
+mise install              # Python, uv and git-cliff
+mise run sync             # create the environment
+mise run test             # tests
+mise run lint             # lint and format check
+mise run docs             # build English and Chinese docs
+mise run doc-preview      # live preview at http://localhost:8000
 ```
+
+The same commands work without mise, e.g. `uv run pytest` or
+`uv run sphinx-build -W -b html docs docs/_build/html` (see
+[`AGENTS.md`](AGENTS.md)).
+
+The documentation is bilingual: English sources in `docs/`, Chinese
+translations in `docs/locales/zh_CN`.
 
 Releases are published to PyPI from GitHub Actions using
 [Trusted Publishing](https://docs.pypi.org/trusted-publishers/) (OIDC, no

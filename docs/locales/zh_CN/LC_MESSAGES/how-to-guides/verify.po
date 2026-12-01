@@ -1,0 +1,53 @@
+# Chinese (Simplified) translations for sphinx-cjk-aware.
+# This file is distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: sphinx-cjk-aware 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/yufeiminds/sphinx-cjk-aware/issues"
+"\n"
+"POT-Creation-Date: 2026-11-30 18:41+0800\n"
+"PO-Revision-Date: 2026-11-30 10:41+0000\n"
+"Last-Translator: Yufei Li <yufeiminds@gmail.com>\n"
+"Language: zh_Hans_CN\n"
+"Language-Team: Chinese (Simplified)\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../how-to-guides/verify.md:1
+msgid "How to verify the spaces were removed from a build"
+msgstr "如何验证构建结果中的空格已被删除"
+
+#: ../../how-to-guides/verify.md:3
+msgid ""
+"Use this guide when you want evidence, rather than an impression, that a "
+"build is clean. It works on any HTML output produced with the extension "
+"enabled."
+msgstr "当你想要证据而不是印象，来确认一次构建是干净的，可以使用本指南。它适用于任何在启用扩展的情况下生成的 HTML 输出。"
+
+#: ../../how-to-guides/verify.md:7
+msgid "Build the pages with the extension enabled:"
+msgstr "在启用扩展的情况下构建页面："
+
+#: ../../how-to-guides/verify.md:13
+msgid "Check that the seam is glued:"
+msgstr "检查接缝是否已紧排："
+
+#: ../../how-to-guides/verify.md:19 ../../how-to-guides/verify.md:39
+msgid "Expected output:"
+msgstr "预期输出："
+
+#: ../../how-to-guides/verify.md:25
+msgid "Check that no padding remains:"
+msgstr "检查是否没有残留的补齐空格："
+
+#: ../../how-to-guides/verify.md:31
+msgid "Expected output: no output."
+msgstr "预期输出："
+
+#: ../../how-to-guides/verify.md:33
+msgid "Check a Korean page, where the spaces must remain:"
+msgstr "检查韩文页面，那里必须保留空格："
+
