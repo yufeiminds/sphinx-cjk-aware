@@ -1,0 +1,49 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Publish one deployment at a time; never cancel one halfway through.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: auto
+      - run: uv sync --locked --all-extras
+      - name: Build English and Chinese documentation
+        run: |
+          uv run sphinx-build -W --keep-going -b html docs docs/_build/html
+          uv run sphinx-build -W --keep-going -b html -D language=zh_CN docs docs/_build/html/zh_CN
+          # GitHub Pages runs Jekyll by default; it would drop `_sources` and
+          # `_static` (directories starting with an underscore).
+          touch docs/_build/html/.nojekyll
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: docs/_build/html
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1

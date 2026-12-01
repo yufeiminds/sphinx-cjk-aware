@@ -16,9 +16,19 @@ body = """{% if version %}## What's changed in {{ version | trim_start_matches(p
 {% for group, commits in commits | group_by(attribute="group") %}
 ### {{ group }}
 {% for commit in commits %}
-- {{ commit.message | split(pat="\n") | first | upper_first }}
+- {{ commit.message | split(pat="\n") | first | upper_first }}{% if commit.breaking %} **BREAKING**{% endif %}
 {%- endfor %}
 {% endfor %}
+{% set breaking = commits | filter(attribute="breaking", value=true) %}
+{% if breaking %}
+### Breaking changes
+{% for commit in breaking %}
+- {{ commit.message | split(pat="\n") | first | upper_first }}{% if commit.breaking_description %} — {{ commit.breaking_description }}{% endif %}
+{% endfor %}
+{% endif %}
+{% if version and previous.version %}
+**Full Changelog**: https://github.com/yufeiminds/sphinx-cjk-aware/compare/{{ previous.version }}...{{ version }}
+{% endif %}
 """
 footer = ""
 trim = true
