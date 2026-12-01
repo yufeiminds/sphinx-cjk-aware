@@ -113,16 +113,36 @@ def _strip_inner_space(parent: nodes.Element) -> None:
             _replace_text(parent, i, "")
 
 
+def _merge_adjacent_text(parent: nodes.Element) -> None:
+    """Join adjacent Text children into one node.
+
+    The reStructuredText parser already merges them, but Markdown parsers
+    such as MyST keep a soft line break as its own Text node. Joining them
+    lets the seam rule see the whole whitespace run; rendering is unchanged
+    because the nodes are concatenated anyway.
+    """
+    children = parent.children
+    i = 0
+    while i < len(children) - 1:
+        left, right = children[i], children[i + 1]
+        if isinstance(left, nodes.Text) and isinstance(right, nodes.Text):
+            merged = nodes.Text(str(left) + str(right))
+            parent.setup_child(merged)
+            children[i] = merged
+            del children[i + 1]
+        else:
+            i += 1
+
+
 def fix_inline_boundaries(parent: nodes.Element) -> None:
     """Strip artificial unspaced-script boundary spaces among children.
 
     Only seams between a Text node and a neighbouring element are
-    considered; Text↔Text siblings (which do not occur in parsed docutils
-    trees) are left alone. Parents where whitespace is significant are
-    skipped.
+    considered; parents where whitespace is significant are skipped.
     """
     if isinstance(parent, _PRESERVE_PARENTS):
         return
+    _merge_adjacent_text(parent)
     children = parent.children
     for i in range(len(children) - 1):
         left, right = children[i], children[i + 1]

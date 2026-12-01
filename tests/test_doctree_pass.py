@@ -102,3 +102,31 @@ def test_no_trailing_run_is_a_noop() -> None:
 
     assert para.astext() == "即它为什么"
     assert str(para[0]) == "即它"
+
+
+def test_text_siblings_from_a_softbreak_are_merged() -> None:
+    # Markdown parsers (MyST) keep a soft line break as its own Text node;
+    # the pass joins adjacent Text nodes so the run is seen as one seam.
+    para = _paragraph(
+        nodes.Text("这是一个很长的句子，在行末换行"),
+        nodes.Text("\n"),
+        nodes.emphasis("紧接着强调", "紧接着强调"),
+        nodes.Text(" 然后继续。"),
+    )
+
+    fix_inline_boundaries(para)
+
+    assert para.astext() == "这是一个很长的句子，在行末换行紧接着强调然后继续。"
+
+
+def test_text_siblings_on_the_closing_side_are_merged() -> None:
+    para = _paragraph(
+        nodes.Text("它 "),
+        nodes.emphasis("行之有效", "行之有效"),
+        nodes.Text("\n"),
+        nodes.Text("无论用户。"),
+    )
+
+    fix_inline_boundaries(para)
+
+    assert para.astext() == "它行之有效无论用户。"
