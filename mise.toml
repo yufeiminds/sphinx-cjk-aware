@@ -1,0 +1,68 @@
+# Development environment and tasks for sphinx-cjk-aware.
+#
+#   mise install          # install Python, uv and git-cliff
+#   mise run sync         # create the environment and install dependencies
+#   mise run doc-preview  # live docs at http://localhost:8000
+
+[tools]
+python = "3.14"
+uv = "latest"
+git-cliff = "latest"
+
+[tasks.sync]
+description = "Create the virtual environment and install all dependencies"
+run = "uv sync --all-extras"
+
+[tasks.test]
+description = "Run the test suite"
+run = "uv run pytest"
+
+[tasks.lint]
+description = "Lint and check formatting"
+run = [
+  "uv run ruff check .",
+  "uv run ruff format --check .",
+]
+
+[tasks.format]
+description = "Fix lint issues and format the code"
+run = [
+  "uv run ruff check --fix .",
+  "uv run ruff format .",
+]
+
+[tasks.check]
+description = "Run lint and tests"
+depends = ["lint", "test"]
+
+[tasks.docs]
+description = "Build the English and Chinese documentation"
+run = [
+  "uv run sphinx-build -W --keep-going -b html docs docs/_build/html",
+  "uv run sphinx-build -W --keep-going -b html -D language=zh_CN docs docs/_build/html/zh_CN",
+]
+
+[tasks.doc-preview]
+description = "Live preview at http://localhost:8000 (English; Chinese prebuilt)"
+depends = ["docs"]
+run = """\
+uv run sphinx-autobuild docs docs/_build/html \
+  --port 8000 --open-browser --watch docs \
+  --ignore "**/_build/**" --ignore "**/*.mo" --ignore "**/__pycache__/**"
+"""
+
+[tasks.doc-preview-zh]
+description = "Live preview of the Chinese docs at http://localhost:8001"
+run = """\
+uv run sphinx-autobuild -D language=zh_CN docs docs/_build/html/zh_CN \
+  --port 8001 --open-browser --watch docs \
+  --ignore "**/_build/**" --ignore "**/*.mo" --ignore "**/__pycache__/**"
+"""
+
+[tasks.changelog]
+description = "Preview unreleased release notes"
+run = "git-cliff --unreleased"
+
+[tasks.clean]
+description = "Remove build and cache artifacts"
+run = "rm -rf docs/_build dist .pytest_cache .ruff_cache"

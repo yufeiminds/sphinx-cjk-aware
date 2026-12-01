@@ -58,10 +58,13 @@ git cliff --unreleased        # commits not tagged yet
 git cliff --tag v0.1.1        # simulate the section for a version
 ```
 
-Commit messages are grouped in `cliff.toml`. Following
-[Conventional Commits](https://www.conventionalcommits.org/) (`feat: …`,
-`fix: …`, `docs: …`) keeps the notes tidy; non-conventional messages are
-still included, under “Other”.
+## Commit messages
+
+Commits **must** follow
+[Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/).
+`cliff.toml` maps each type to a release-note section; the full rules and
+examples are in [AGENTS.md](AGENTS.md). Non-conventional messages are still
+included, but under “Other”, which makes the changelog unreadable.
 
 Publishing uses [Trusted Publishing](https://docs.pypi.org/trusted-publishers/)
 — no API token is stored anywhere. Configure it once on PyPI with:
