@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: auto
       - run: uv sync --locked --all-extras
@@ -30,7 +30,7 @@ jobs:
           # GitHub Pages runs Jekyll by default; it would drop `_sources` and
           # `_static` (directories starting with an underscore).
           touch docs/_build/html/.nojekyll
-      - uses: actions/upload-pages-artifact@v5.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: docs/_build/html
 
